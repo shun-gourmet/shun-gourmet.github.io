@@ -363,7 +363,7 @@ async function locate(s){
   const m=s.coord.match(/(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)/);
   if(m) return [+m[1],+m[2]];
   if(!s.address) return null;
-  const addr=(s.address.match(/^.*?\d+(?:[\-－‐]\d+)*/)||[s.address])[0]; // 番地より後ろ（建物名・階など）を外す
+  const addr=(s.address.replace(/(\d+)丁目/g,'$1-').match(/^.*?\d+(?:[\-－‐]\d+)*/)||[s.address])[0]; // 番地より後ろ（建物名・階など）を外す
   if(geoCache[addr]) return geoCache[addr];
   if(!/^(東京都|北海道|京都府|大阪府|.{2,3}県)/.test(s.address)) return null; // 国土地理院は国内の住所のみ
   try{
