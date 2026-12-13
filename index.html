@@ -104,6 +104,7 @@ input[type=search]{flex:1}
 .shop .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
 .tag{background:var(--chip);border-radius:6px;padding:2px 8px}
 .tag.genre{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.tag.pr{background:var(--ink);color:#fff;font-weight:700}
 .tag.date{background:none;color:var(--sub);padding-left:0}
 .shop h3{margin:6px 0 4px;font-size:18px;line-height:1.45}
 .shop .addr{margin:0;font-size:13px;color:var(--sub)}
@@ -235,7 +236,7 @@ const FEATURES = [
   {key:'大阪',   en:'OSAKA',   cls:'f-osaka',   match:s => s.region==='大阪' || /大阪府/.test(s.address)},
   {key:'名古屋', en:'NAGOYA',  cls:'f-nagoya',  match:s => s.region==='名古屋' || /名古屋市/.test(s.address)},
   {key:'沖縄',   en:'OKINAWA', cls:'f-okinawa', match:s => s.region==='沖縄' || /沖縄県/.test(s.address)},
-  {key:'ハワイ島', en:'HAWAII ISLAND', cls:'f-hawaii', match:s => s.region==='ハワイ島' || /ハワイ島|Hawaii Island|Big Island/i.test(s.address)},
+  {key:'ハワイ', en:'HAWAII', cls:'f-hawaii', match:s => /^ハワイ/.test(s.region) || /, HI \d{5}|ハワイ/.test(s.address)},
 ];
 
 /* ===== CSV ===== */
@@ -323,7 +324,7 @@ function shopHTML(s){
   return `<li class="shop">
     ${ig?`<a class="phl" href="${esc(ig)}" target="_blank" rel="noopener" title="Instagramの投稿を見る">${img}</a>`:`<span class="phl">${img}</span>`}
     <div class="bd">
-    <div class="meta">${s.genre?`<span class="tag genre">${esc(s.genre)}</span>`:''}${s._region?`<span class="tag">${esc(s._region)}</span>`:''}${s.station?`<span class="tag">${esc(s.station)}</span>`:''}${s.date?`<span class="tag date">${esc(s.date)} 投稿</span>`:''}</div>
+    <div class="meta">${s.genre?`<span class="tag genre">${esc(s.genre)}</span>`:''}${s._region?`<span class="tag">${esc(s._region)}</span>`:''}${s.station?`<span class="tag">${esc(s.station)}</span>`:''}${/【PR】/.test(s.lead)?'<span class="tag pr" title="PR投稿">PR</span>':''}${s.date?`<span class="tag date">${esc(s.date)} 投稿</span>`:''}</div>
     <h3>${esc(s.name)}</h3>
     ${s.address?`<p class="addr">${esc(s.address)}</p>`:''}
     ${ig?`<div class="links"><a class="ig" href="${esc(ig)}" target="_blank" rel="noopener">Instagramで詳しく見る</a></div>`:''}
