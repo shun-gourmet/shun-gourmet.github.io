@@ -281,6 +281,8 @@ const state={q:'',area:'',feature:'',station:'',genre:'',sort:'new',view:'list'}
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(u)?u:'';
+// 投稿URLがまだ無いお店は、しゅんさんのプロフィールへ案内する
+const igOf=s=>safeUrl(s.ig)||'https://www.instagram.com/shun_gourmet_search/';
 
 function base(){ // 駅・ジャンル以外の条件
   const q=state.q.toLowerCase();
@@ -316,7 +318,7 @@ function renderChips(el,list,key){
 }
 // 情報は少なめにして、写真やボタンからInstagramの投稿へ案内する（2026年12月、櫻井さんのアドバイス）
 function shopHTML(s){
-  const ig=safeUrl(s.ig);
+  const ig=igOf(s);
   const img=`<img class="ph" src="${photo(s)}" alt="${esc(s.name)}の投稿写真" loading="lazy" onerror="this.parentNode.remove()">`;
   return `<li class="shop">
     ${ig?`<a class="phl" href="${esc(ig)}" target="_blank" rel="noopener" title="Instagramの投稿を見る">${img}</a>`:`<span class="phl">${img}</span>`}
@@ -373,7 +375,7 @@ async function drawMap(list){
     const p=await locate(s);
     if(!p){miss++;continue}
     pts.push(p);
-    L.marker(p).addTo(layer).bindPopup(`<div class="pop"><img src="${photo(s)}" alt="" onerror="this.remove()"><h4>${esc(s.name)}</h4><p>${esc([s.genre,s._region,s.station].filter(Boolean).join(' ・ '))}</p>${safeUrl(s.ig)?`<a href="${esc(s.ig)}" target="_blank" rel="noopener">Instagramで見る</a> `:''}<a href="#" data-goto="${esc(s.name)}">リストで見る</a></div>`);
+    L.marker(p).addTo(layer).bindPopup(`<div class="pop"><img src="${photo(s)}" alt="" onerror="this.remove()"><h4>${esc(s.name)}</h4><p>${esc([s.genre,s._region,s.station].filter(Boolean).join(' ・ '))}</p><a href="${esc(igOf(s))}" target="_blank" rel="noopener">Instagramで見る</a> <a href="#" data-goto="${esc(s.name)}">リストで見る</a></div>`);
   }
   if(pts.length===1) map.setView(pts[0],15);
   else if(pts.length) map.fitBounds(pts,{padding:[30,30],maxZoom:15});
