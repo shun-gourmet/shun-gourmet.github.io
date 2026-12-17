@@ -1,0 +1,32 @@
+# シートの「写真URL」から新しいお店の写真を保存する（Zapierが新しい投稿の写真URLをシートに書く）
+name: お店の写真を取り込む
+
+on:
+  schedule:
+    - cron: "17 0,12 * * *" # 日本時間 9:17 と 21:17
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python tools/fetch_photos.py
+      - name: 写真が増えていればコミット
+        run: |
+          git add img/shops
+          if git diff --cached --quiet; then
+            echo "新しい写真はありません"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "新しいお店の写真を追加（自動）"
+          git push
