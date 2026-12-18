@@ -34,7 +34,7 @@ Instagramは、こちら（クラウド）からの自動の読み取りを断�
 - Zapier の「しゅんの絶品グルメ 新規投稿をシートに追加」（Next Gen Zap、ID 01a28353-a0c0-7a7d-a0d3-2d60634247bb、小林さんのZapier）が、しゅんさんのInstagramに新しい投稿が出るたびに【店舗情報】を読み取ってシートに1行足す。🏠の行が無い投稿は入れない。同じ店名の行があれば、投稿日・InstagramのURL・写真URLだけ新しいものに替える
 - つなぎ先：Instagram for Business（しゅんさんのInstagramはビジネスアカウントで、Facebookページ「しゅんの絶品グルメ」とつながっている。これを外すと止まる。以前は「トリドリグルメ」のページにつながっていた）、Google Sheets（シートの持ち主のアカウント）
 - ジャンルは自動で分けるので、ずれたらシートで直す
-- 写真：Zapier がシートの「写真URL」列（N列）に写真のアドレスを書き、GitHub Actions（`.github/workflows/photos.yml` → `tools/fetch_photos.py`）が1日2回（日本時間 9:17・21:17）、まだ無い写真を幅720pxで `img/shops/店名.jpg` に保存してコミットする。写真URLは数日で使えなくなるので、取れなかったら手で入れる
+- 写真：Zapier がシートの「写真URL」列（N列）に写真のアドレスを書き、GitHub Actions（`.github/workflows/photos.yml` → `tools/fetch_photos.py`）が1時間ごと（毎時17分ごろ）に、まだ無い写真を幅720pxで `img/shops/店名.jpg` に保存してコミットする。写真URLは数日で使えなくなるので、取れなかったら手で入れる
 
 ## 決まりごと
 

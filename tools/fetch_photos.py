@@ -1,6 +1,6 @@
 """シートの「写真URL」列から、まだ無いお店の写真を img/shops/店名.jpg に保存する。
 
-GitHub Actions（.github/workflows/photos.yml）から1日2回動く。
+GitHub Actions（.github/workflows/photos.yml）から1時間ごとに動く。
 写真URLはInstagramの一時的なアドレスなので、数日たつと取れなくなる（その場合は飛ばす）。
 """
 import csv
